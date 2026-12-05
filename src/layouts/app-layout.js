@@ -5,7 +5,7 @@ import Userlist from "../pages/user-list/Userlist";
 import Massages from "../pages/Massages";
 import Wallet from "../pages/Wallet";
 import Settings from "../pages/Settings";
-import { Switch, Route, useHistory } from "react-router-dom";
+import { Switch, Route, Redirect, useHistory } from "react-router-dom";
 import routes from "../routes";
 import Sidebar from "../Component/common/Sidebar";
 import Navbar from "../Component/common/Navbar";
@@ -14,6 +14,7 @@ import Userdetails from "../pages/user-list/Userdetails";
 import PropertiesDetail from "../pages/properties/Properties-detail";
 import landingpage from "../pages/landing-page/landingpage";
 import Feedback from "../pages/Feedback";
+import Overview from "../pages/Overview";
 
 const Sidebarlayout = () => {
   const history = useHistory();
@@ -36,6 +37,8 @@ const Sidebarlayout = () => {
       <div className=" mx-auto  lg:mr-[190px] mr-0 ">
         <Switch>
           <Route exact path={routes.landingpag} component={landingpage} />
+
+          <Route exact path={routes.overview} component={Overview} />
 
           <Route exact path={routes.requests} component={Requests} />
 
@@ -88,6 +91,8 @@ const Sidebarlayout = () => {
           <Route path={routes.feedback} component={Feedback} />
 
           <Route path={routes.settings} component={Settings} />
+
+          <Redirect exact from="/admin" to={routes.overview} />
         </Switch>
       </div>
     </div>

@@ -1,5 +1,8 @@
 const api = {
   contactus: "/feedback/send-message/",
+  dashboard: {
+    overview: "/admin/dashboard/overview",
+  },
   auth: {
     login: "/admin/signIn",
   },

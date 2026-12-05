@@ -6,11 +6,11 @@ import { FiSend, FiPower } from "react-icons/fi";
 import { BsWallet2 } from "react-icons/bs";
 import { MdOutlineFeedback } from "react-icons/md";
 import { BiBuildingHouse } from "react-icons/bi";
+import { FiGrid } from "react-icons/fi";
 import "./Sidebar.css";
 import { Link } from "react-router-dom";
 import routes from "../../routes";
 import { useHistory } from "react-router-dom";
-import { useState } from "react/cjs/react.development";
 import { useLocation } from "react-router-dom";
 
 const Sidebar = () => {
@@ -25,6 +25,21 @@ const Sidebar = () => {
             <img src={logo} alt="logo" />
           </h1>
           <ul>
+            <li
+              className={`    ${
+                pathname.startsWith(routes.overview) ? "active" : ""
+              } `}
+            >
+              <p></p>
+              <p></p>
+              <Link
+                to={routes.overview}
+                className="flex justify-end my-6 py-2 mr-3 text-lg font-bold "
+              >
+                نظرة عامة
+                <FiGrid className="mb-2 ml-3 mr-3 " size={25} />
+              </Link>
+            </li>
             <li
               className={`    ${
                 pathname.startsWith(routes.requests) ? "active" : ""

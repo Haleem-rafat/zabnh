@@ -48,7 +48,7 @@ const Login = () => {
     run(axios.post(api.auth.login, body))
       .then((res) => {
         setToken(res.data.token);
-        history.push(routes.requests);
+        history.push(routes.overview);
       })
       .catch((err) => {
         console.log(err.response);

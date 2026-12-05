@@ -2,6 +2,7 @@ const routes = {
   landingpag: "/",
 
   login: "/admin/auth/login",
+  overview: "/admin/overview",
   requests: "/admin/requests",
   requestsuserdetails: (userId = ":userId") =>
     `/admin/requests/userdetails/${userId}`,
