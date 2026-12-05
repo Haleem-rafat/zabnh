@@ -18,6 +18,12 @@ const daysAgo = (n) => new Date(NOW - n * DAY).toISOString();
 const photo = (key, w = 800, h = 600) =>
   `https://picsum.photos/seed/zabnh-${key}/${w}/${h}`;
 
+// hand-picked picsum ids (landscapes, sea, desert) so listings don't show
+// random food or office shots
+const scenery = [10, 11, 13, 14, 15, 16, 17, 18, 28, 29, 43, 49, 57, 58, 76, 110, 122, 164, 186, 191];
+const sceneryPhoto = (n, w = 800, h = 600) =>
+  `https://picsum.photos/id/${scenery[n % scenery.length]}/${w}/${h}`;
+
 const named = (ar, en) => ({ ar, en });
 
 export const cities = [
@@ -30,7 +36,7 @@ export const cities = [
 ].map(([ar, en], i) => ({
   _id: id("c1", i + 1),
   name: named(ar, en),
-  image: { url: photo(`city-${en}`, 400, 300) },
+  image: { url: sceneryPhoto(i * 2 + 1, 400, 300) },
 }));
 
 export const categories = [
@@ -42,7 +48,7 @@ export const categories = [
 ].map(([ar, en], i) => ({
   _id: id("ca", i + 1),
   name: named(ar, en),
-  image: { url: photo(`category-${en}`, 400, 300) },
+  image: { url: sceneryPhoto(i * 4 + 2, 400, 300) },
 }));
 
 export const amenities = [
@@ -134,7 +140,7 @@ export const properties = Array.from({ length: 48 }, (_, i) => {
     },
     mainCity: city,
     category,
-    pictures: Array.from({ length: 5 }, (_, n) => ({ url: photo(`property-${i}-${n}`) })),
+    pictures: Array.from({ length: 5 }, (_, n) => ({ url: sceneryPhoto(i * 3 + n) })),
     components: components.map((component) => ({ component, count: between(1, 5) })),
     amenities: amenities.filter(() => rand() > 0.4),
     rules: rules.filter(() => rand() > 0.5),
