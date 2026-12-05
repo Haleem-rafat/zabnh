@@ -21,6 +21,8 @@ import PendingApprovalModal from "../../Component/requests/pending-approval-mode
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+const mapsKey = process.env.REACT_APP_GOOGLE_MAPS_KEY;
+
 const PropertiesDetail = ({ backPath }) => {
   const [forceReload, setForceReload] = React.useState(false);
   // const [forceCloseModal, setForceCloseModal] = React.useState({
@@ -223,16 +225,27 @@ const PropertiesDetail = ({ backPath }) => {
             {/* <div className="   bg-gradient-to-b from-gray-400 to-transparent text-2xl text-white text-right py-3 px-24  absolute z-[100] md:w-[40rem] w-full h-[11rem] rounded-3xl cursor-pointer hover:hidden  ">
               الموقع
             </div> */}
-            <LoadScript googleMapsApiKey={process.env.REACT_APP_GOOGLE_MAPS_KEY || ""}>
-              <GoogleMap
-                mapContainerStyle={containerStyle}
-                center={center}
-                zoom={10}
-                Marker
-              >
-                <Marker position={center} />
-              </GoogleMap>
-            </LoadScript>
+            {mapsKey ? (
+              <LoadScript googleMapsApiKey={mapsKey}>
+                <GoogleMap
+                  mapContainerStyle={containerStyle}
+                  center={center}
+                  zoom={10}
+                  Marker
+                >
+                  <Marker position={center} />
+                </GoogleMap>
+              </LoadScript>
+            ) : (
+              // no Maps key (e.g. the public demo): plain OpenStreetMap embed
+              <iframe
+                title="الموقع"
+                className="w-full rounded-3xl border-0"
+                style={containerStyle}
+                loading="lazy"
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${center.lng - 0.02},${center.lat - 0.012},${center.lng + 0.02},${center.lat + 0.012}&layer=mapnik&marker=${center.lat},${center.lng}`}
+              />
+            )}
           </div>
 
           {/* host */}

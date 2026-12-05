@@ -4,6 +4,8 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { MdClose } from "react-icons/md";
 import { useLanguage } from "../context/Language-Context";
 import { content } from "../localization/content";
+import { Link } from "react-router-dom";
+import routes from "../../../routes";
 
 const Navbar = () => {
   const [lang, setLang] = useLanguage("");
@@ -52,9 +54,12 @@ const Navbar = () => {
             >
               {langContent.Contact_us}
             </a>
-            {/* <button className=" hover:bg-maincolor/90 bg-maincolor py-1.5 px-8 rounded-lg text-white">
-              Login
-            </button> */}
+            <Link
+              to={routes.overview}
+              className="hover:bg-maincolor/90 bg-maincolor py-1.5 px-6 rounded-lg text-white hover:text-white"
+            >
+              {langContent.dashboard}
+            </Link>
           </ul>
         </div>
         <div className="md:hidden cursor-pointer" onClick={handelNav}>
@@ -93,9 +98,12 @@ const Navbar = () => {
         >
           {langContent.Contact_us}
         </a>
-        {/* <button className=" hover:bg-maincolor/90 bg-maincolor py-2 px-8 rounded-lg text-white">
-          Login
-        </button> */}
+        <Link
+          to={routes.overview}
+          className="my-4 text-center bg-maincolor py-2 px-8 rounded-lg text-white hover:text-white"
+        >
+          {langContent.dashboard}
+        </Link>
       </ul>
     </div>
   );

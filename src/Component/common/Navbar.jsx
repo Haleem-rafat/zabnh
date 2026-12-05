@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { RiPagesLine, RiSettingsLine } from "react-icons/ri";
 import { GoSettings, GoSmiley } from "react-icons/go";
 import { BiBuildingHouse } from "react-icons/bi";
+import { FiGrid } from "react-icons/fi";
 import { FiPower, FiSend } from "react-icons/fi";
 import { BsWallet2 } from "react-icons/bs";
 import logo from "../../../src/Assats/icon/logo_2.png";
@@ -57,8 +58,8 @@ const Navbar = () => {
           onClick={handelNav}
           className={
             nav
-              ? " top-0 right-0  text-white  w-30 h-screen fixed bg-maincolor  transition-all z-10 sidebar  lg:hidden  flex  rounded-l-2xl  	"
-              : " top-28 hidden bg-maincolor h-screen fixed transition-all sidebar  "
+              ? "sidebar-drawer top-0 right-0 text-white w-30 h-screen fixed bg-maincolor z-10 sidebar lg:hidden flex rounded-l-2xl"
+              : "sidebar-drawer closed top-0 right-0 text-white w-30 h-screen fixed bg-maincolor z-10 sidebar lg:hidden flex rounded-l-2xl"
           }
         >
           <ul className=" flex justify-between flex-col">
@@ -66,6 +67,20 @@ const Navbar = () => {
               <h1 className=" items-end  flex justify-end  mr-4  ">
                 <img className="w-24 py-6" src={logo} alt="logo" />
               </h1>
+              <li
+                className={`    ${
+                  pathname.startsWith(routes.overview) ? "active" : ""
+                } `}
+              >
+                <p></p>
+                <p></p>
+                <Link
+                  to={routes.overview}
+                  className="flex justify-end my-6 mx-11 py-4  text-lg font-bold "
+                >
+                  <FiGrid size={25} />
+                </Link>
+              </li>
               <li
                 className={`    ${
                   pathname.startsWith(routes.requests) ? "active" : ""

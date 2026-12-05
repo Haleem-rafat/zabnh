@@ -4,6 +4,7 @@ export const content = {
     Services: "Services",
     About_us: "About us",
     Contact_us: " Contact us",
+    dashboard: "Admin dashboard",
     // heroo
     title: "Book and spend a perfect vacation with Zabnh!",
     paragraph:
@@ -43,6 +44,7 @@ export const content = {
     Services: "معلومات عنا",
     About_us: "نبذة عنا",
     Contact_us: " اتصل بنا",
+    dashboard: "لوحة التحكم",
     // heroo
     title: "احجز وأقضي إجازة رائعة مع زبنة!",
     paragraph:

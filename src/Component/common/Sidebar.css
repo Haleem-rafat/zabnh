@@ -63,3 +63,149 @@ li {
 }
 
 
+
+/* ---- motion ---- */
+
+/* items slide in one after another when the panel loads */
+.sidebar ul > li,
+.sidebar ul > div > li {
+    animation: sidebar-item-in 420ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.sidebar ul > li:nth-child(1) { animation-delay: 40ms; }
+.sidebar ul > li:nth-child(2) { animation-delay: 80ms; }
+.sidebar ul > li:nth-child(3) { animation-delay: 120ms; }
+.sidebar ul > li:nth-child(4) { animation-delay: 160ms; }
+.sidebar ul > li:nth-child(5) { animation-delay: 200ms; }
+.sidebar ul > li:nth-child(6) { animation-delay: 240ms; }
+.sidebar ul > li:nth-child(7) { animation-delay: 280ms; }
+.sidebar ul > li:nth-child(8) { animation-delay: 320ms; }
+.sidebar ul > li:nth-child(9) { animation-delay: 360ms; }
+
+@keyframes sidebar-item-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* links nudge toward the content on hover */
+.sidebar ul li a {
+    transition: transform 200ms ease, color 200ms ease;
+}
+.sidebar ul li:not(.active) a:hover {
+    transform: translateX(-6px);
+}
+.sidebar ul li a svg {
+    transition: transform 250ms ease;
+}
+.sidebar ul li a:hover svg {
+    transform: scale(1.15);
+}
+
+/* mobile drawer slides in instead of popping */
+.sidebar-drawer {
+    transition: transform 320ms cubic-bezier(.2, .8, .2, 1), opacity 320ms ease;
+}
+.sidebar-drawer.closed {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---- liquid active indicator (desktop sidebar) ---- */
+
+.sidebar ul.has-blob li.active {
+    background: transparent;
+}
+.sidebar ul.has-blob li.active p {
+    display: none;
+}
+.sidebar ul.has-blob li {
+    z-index: 1;
+}
+.sidebar ul.has-blob li a {
+    transition: transform 200ms ease, color 300ms ease 120ms;
+}
+
+.sidebar-goo {
+    position: absolute;
+    inset: 0 0 0 -40px;
+    filter: url(#sidebar-goo);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sidebar-blob {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #FCFCFC;
+    border-radius: 0 60px 60px 0;
+}
+
+.sidebar-droplet {
+    position: absolute;
+    right: 34px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FCFCFC;
+}
+
+.sidebar-blob.animate {
+    transition: top 520ms cubic-bezier(.34, 1.45, .64, 1);
+}
+.sidebar-droplet.animate {
+    transition: top 820ms cubic-bezier(.22, 1.2, .36, 1) 60ms;
+}
+
+.sidebar-blob-corners {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 1;
+}
+.sidebar-blob-corners.animate {
+    transition: top 520ms cubic-bezier(.34, 1.45, .64, 1), opacity 160ms ease 360ms;
+}
+.sidebar-blob-corners.moving {
+    opacity: 0;
+    transition: top 520ms cubic-bezier(.34, 1.45, .64, 1), opacity 80ms ease;
+}
+/* the two curves that join the blob to the page, same trick as the
+   original .active p elements */
+.sidebar-blob-corners i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #FCFCFC;
+}
+.sidebar-blob-corners i::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #4B3869;
+}
+.sidebar-blob-corners i:first-child {
+    top: 0;
+}
+.sidebar-blob-corners i:first-child::after {
+    border-bottom-left-radius: 60px;
+}
+.sidebar-blob-corners i:last-child {
+    bottom: 0;
+}
+.sidebar-blob-corners i:last-child::after {
+    border-top-left-radius: 60px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar *,
+    .sidebar-drawer {
+        animation: none !important;
+        transition: none !important;
+    }
+}
