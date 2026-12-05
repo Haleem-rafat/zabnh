@@ -63,3 +63,75 @@ li {
 }
 
 
+
+/* ---- motion ---- */
+
+/* items slide in one after another when the panel loads */
+.sidebar ul > li,
+.sidebar ul > div > li {
+    animation: sidebar-item-in 420ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.sidebar ul > li:nth-child(1) { animation-delay: 40ms; }
+.sidebar ul > li:nth-child(2) { animation-delay: 80ms; }
+.sidebar ul > li:nth-child(3) { animation-delay: 120ms; }
+.sidebar ul > li:nth-child(4) { animation-delay: 160ms; }
+.sidebar ul > li:nth-child(5) { animation-delay: 200ms; }
+.sidebar ul > li:nth-child(6) { animation-delay: 240ms; }
+.sidebar ul > li:nth-child(7) { animation-delay: 280ms; }
+.sidebar ul > li:nth-child(8) { animation-delay: 320ms; }
+.sidebar ul > li:nth-child(9) { animation-delay: 360ms; }
+
+@keyframes sidebar-item-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* links nudge toward the content on hover */
+.sidebar ul li a {
+    transition: transform 200ms ease, color 200ms ease;
+}
+.sidebar ul li:not(.active) a:hover {
+    transform: translateX(-6px);
+}
+.sidebar ul li a svg {
+    transition: transform 250ms ease;
+}
+.sidebar ul li a:hover svg {
+    transform: scale(1.15);
+}
+
+/* the active tab grows out from the content edge */
+.sidebar ul li.active {
+    animation: sidebar-tab-in 380ms cubic-bezier(.2, .8, .2, 1);
+    transform-origin: left center;
+}
+.sidebar ul li.active p {
+    animation: sidebar-fade-in 380ms ease both;
+}
+
+@keyframes sidebar-tab-in {
+    from { clip-path: inset(0 0 0 100% round 0 60px 60px 0); }
+    to { clip-path: inset(-20px 0 -20px 0 round 0 60px 60px 0); }
+}
+@keyframes sidebar-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* mobile drawer slides in instead of popping */
+.sidebar-drawer {
+    transition: transform 320ms cubic-bezier(.2, .8, .2, 1), opacity 320ms ease;
+}
+.sidebar-drawer.closed {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar *,
+    .sidebar-drawer {
+        animation: none !important;
+        transition: none !important;
+    }
+}
