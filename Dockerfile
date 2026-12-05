@@ -7,6 +7,6 @@ RUN npm run build
 
 # runs as a non-root user and only writes to /tmp, so it works with a read-only fs
 FROM nginxinc/nginx-unprivileged:1.27-alpine
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=644 deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/build /usr/share/nginx/html
 EXPOSE 8080
