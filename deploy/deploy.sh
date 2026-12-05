@@ -20,6 +20,8 @@ rsync -az deploy/Dockerfile.prebuilt "$SERVER:$REMOTE/build/Dockerfile"
 
 ssh "$SERVER" bash -s <<REMOTE_SCRIPT
 set -euo pipefail
+# files copied from macOS can arrive owner-only; nginx runs as a non-root user
+chmod -R a+rX $REMOTE/build
 if [ ! -f $REMOTE/compose.yml ]; then
   sed 's/APP_NAME/$APP/g' /srv/apps/_template/compose.yml > $REMOTE/compose.yml
 fi
