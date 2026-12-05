@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+# Zabnh — landing page & admin dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Zabnh is a Saudi booking app for chalets, rest houses, camps and farms. This repo
+holds its public landing page and the admin panel the team used to run the
+platform: reviewing new hosts and listings, managing cities / categories /
+amenities, wallets and settlements, chat with hosts and user feedback.
 
-## Available Scripts
+**Live demo:** https://zabnh.framecasts.com — the dashboard runs on mock data,
+so press *تسجيل الدخول* on the login screen (any credentials work).
 
-In the project directory, you can run:
+| Landing | Dashboard |
+| --- | --- |
+| ![Landing page](docs/landing.jpg) | ![Overview](docs/overview.jpg) |
 
-### `npm start`
+![Property details](docs/property.jpg)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What's inside
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Landing page** (`/`) — Arabic / English, services, about, contact form.
+- **Admin panel** (`/admin`, Arabic RTL)
+  - Overview: income, users, published units, pending requests, monthly
+    bookings chart, units per city, top booked units, latest feedback
+  - Requests: approve or reject host ID verification and new listings
+  - Management: categories, cities, amenities, house rules, unit components,
+    finance summary and platform fee
+  - Users, properties, wallet & settlements, refunds, messages, feedback,
+    settings
 
-### `npm test`
+## Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 17, React Router 5, Tailwind CSS, Semantic UI React, Formik + Yup, axios.
 
-### `npm run build`
+## Running locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+cp .env.example .env
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Opens on http://localhost:3000.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Mock API
 
-### `npm run eject`
+By default every request is answered by `src/mocks/adapter.js`, an axios
+adapter that serves data shaped exactly like the real backend responses
+(`src/mocks/data.js`, generated from a fixed seed so it's the same on every
+load). Paginated endpoints return the same `content-range` header the tables
+read, and actions like approving a listing or sending a message update the
+in-memory data, so the panel behaves like the real thing.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+To point the panel at a real server:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```env
+REACT_APP_USE_MOCKS=false
+REACT_APP_DEV_URL=http://localhost:5000/api
+REACT_APP_SERVER_URL=https://api.example.com/api
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`REACT_APP_GOOGLE_MAPS_KEY` is optional; without it the property page shows
+an OpenStreetMap embed.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Deploying
 
-## Learn More
+The demo is a static build served by nginx in a container behind Caddy:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+./deploy/deploy.sh
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+It builds locally, ships `build/` to the server, rebuilds the container and
+publishes it on `zabnh.framecasts.com`. A regular multi-stage `Dockerfile` is
+included too if you'd rather build on the server.
 
-### Code Splitting
+## Project layout
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  pages/            routes: overview, requests, management, users, ...
+  pages/landing-page  public landing page and its translations
+  Component/        page sections and shared UI (sidebar, tables, modals)
+  mocks/            fake API used for the demo
+  lib/              useAxios, useFilter, useQuery helpers
+  api.js, routes.jsx  endpoint and route maps
+```
