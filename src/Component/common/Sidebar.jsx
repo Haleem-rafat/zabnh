@@ -16,6 +16,41 @@ import { useLocation } from "react-router-dom";
 const Sidebar = () => {
   const history = useHistory();
   const { pathname } = useLocation();
+  const listRef = React.useRef(null);
+  const blobRef = React.useRef(null);
+  const [indicator, setIndicator] = React.useState(null);
+  const [moving, setMoving] = React.useState(false);
+
+  // One shared highlight that flows to the active item instead of each
+  // item painting its own background.
+  React.useLayoutEffect(() => {
+    const active = listRef.current?.querySelector("li.active");
+    if (!active) return setIndicator(null);
+
+    const next = { top: active.offsetTop, height: active.offsetHeight };
+    setIndicator((prev) => {
+      if (prev && prev.top !== next.top) {
+        setMoving(true);
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+          const down = next.top > prev.top;
+          blobRef.current?.animate(
+            [
+              { transform: "scale(1, 1)" },
+              { transform: "scale(0.86, 1.45)", transformOrigin: down ? "top" : "bottom", offset: 0.35 },
+              { transform: "scale(1.06, 0.88)", offset: 0.7 },
+              { transform: "scale(1, 1)" },
+            ],
+            { duration: 620, easing: "ease-out" }
+          );
+        }
+      }
+      return { ...next, animate: Boolean(prev) };
+    });
+
+    const done = setTimeout(() => setMoving(false), 520);
+    return () => clearTimeout(done);
+  }, [pathname]);
 
   return (
     <div className=" flex justify-end ">
@@ -24,7 +59,30 @@ const Sidebar = () => {
           <h1 className="pb-10 pt-3 w-[129px] ml-6">
             <img src={logo} alt="logo" />
           </h1>
-          <ul>
+          <ul ref={listRef} className="has-blob">
+            {indicator && (
+              <>
+                <span className="sidebar-goo" aria-hidden="true">
+                  <span
+                    ref={blobRef}
+                    className={`sidebar-blob ${indicator.animate ? "animate" : ""}`}
+                    style={{ top: indicator.top, height: indicator.height }}
+                  />
+                  <span
+                    className={`sidebar-droplet ${indicator.animate ? "animate" : ""}`}
+                    style={{ top: indicator.top + indicator.height / 2 - 14 }}
+                  />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`sidebar-blob-corners ${indicator.animate ? "animate" : ""} ${moving ? "moving" : ""}`}
+                  style={{ top: indicator.top - 20, height: indicator.height + 40 }}
+                >
+                  <i />
+                  <i />
+                </span>
+              </>
+            )}
             <li
               className={`    ${
                 pathname.startsWith(routes.overview) ? "active" : ""
@@ -164,6 +222,17 @@ const Sidebar = () => {
               </Link>
             </li>
           </ul>
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <filter id="sidebar-goo">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+              <feColorMatrix
+                in="blur"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                result="goo"
+              />
+              <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+            </filter>
+          </svg>
         </div>
         <div className="ml-5">
           <button
