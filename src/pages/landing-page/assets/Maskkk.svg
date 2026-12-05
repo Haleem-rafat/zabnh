@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="115" height="107" viewBox="0 0 115 107">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_5908" data-name="Rectangle 5908" width="115" height="107" rx="8" transform="translate(800 864)" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_9" data-name="Mask Group 9" transform="translate(-800 -864)" clip-path="url(#clip-path)">
+    <ellipse id="Ellipse_230" data-name="Ellipse 230" cx="72" cy="71.5" rx="72" ry="71.5" transform="translate(800 828)" fill="#e0dee6" opacity="0.47"/>
+  </g>
+</svg>

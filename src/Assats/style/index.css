@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;1,100;1,300;1,400;1,700&family=Merriweather+Sans:wght@400;500;600;700&family=Tajawal:wght@200;300;400;500;700&display=swap");
+
+@layer base {
+  * {
+    font-family: "Almarai", sans-serif !important ;
+    font-family: "Lato", sans-serif;
+    font-family: "Merriweather Sans", sans-serif;
+    font-family: "Tajawal", sans-serif;
+  }
+}
+.ui.modal > .close {
+  font-family: "Icons" !important;
+}
+i.icon {
+  font-family: "Icons" !important;
+}
+
+body {
+  @apply bg-backgroundGray !important;
+}
+
+a {
+  @apply hover:text-current;
+}
+
+.ui.input > input {
+  @apply text-right border-2 border-gray-200 px-2 rounded-md;
+}
+
+.ui.menu.fluid,
+.ui.vertical.menu.fluid {
+  @apply bg-transparent w-96 mr-64;
+}
+
+.ui.grid > .column:not(.row) {
+  @apply max-w-xs;
+}
+
+.ui.vertical.menu .item {
+  @apply bg-transparent border-0 border-b-0 shadow-none rounded-none w-[19rem];
+}
+.ui.vertical.menu .item:hover {
+  @apply border-0 shadow-none rounded-none;
+}
+.ui.vertical.menu .active.item {
+  @apply bg-transparent border-0 border-b-0 shadow-none bg-maincolor text-white w-[19rem];
+}
+.ui.menu .active.item:hover,
+.ui.vertical.menu .active.item:hover {
+  @apply bg-maincolor text-white  border-0 rounded-none;
+}
+
+.ui.vertical.menu {
+  @apply mx-20 bg-transparent border-0 rounded-none shadow-none;
+}
+
+.ui.menu.fluid {
+  @apply border-0;
+}
+
+.ui.menu .item {
+  @apply border-0 text-right;
+}
+
+.ui.vertical.menu.fluid {
+  @apply border-0;
+}
+
+.dimmed.dimmable > .ui.animating.dimmer {
+  @apply bg-red-600 w-24 h-24 !important;
+}
+
+.ui.page.dimmer {
+}
+
+.ui.pointing.secondary.menu {
+  @apply max-w-4xl md:flex-wrap     mx-auto lg:max-w-7xl;
+}
+
+.ui.segment.active.tab {
+  @apply bg-backgroundGray;
+}
+
+.row .ui.secondary.menu {
+  @apply hover:rounded-full;
+}
+
+.ui.pagination.menu .active.item {
+  @apply hover:rounded-xl;
+}
+
+.p .ui.menu .item:first-child {
+  @apply bg-maincolor/50 text-white  font-bold py-3 px-6 w-20  rounded-xl  !important;
+}
+.p .ui.menu .item:last-child {
+  @apply bg-maincolor text-white  font-bold py-3 px-6 w-20  rounded-xl  !important;
+}
+.p .ui.secondary.menu .active.item {
+  @apply hidden   !important;
+}
+.p .ui.secondary.menu .active.item {
+  @apply hidden   !important;
+}
+
+.ui.segment.active.tab {
+  @apply p-0;
+}
+
+.react-tel-input .form-control {
+  @apply md:w-[24rem] w-[20rem] h-10 ltr:pl-12 rtl:pr-20 outline-none border-[1px] border-maincolor rounded-lg   !important;
+}
+
+/* .react-tel-input {
+  @apply mx-auto max-w-none w-fit;
+} */
+.react-tel-input {
+  @apply mt-4;
+}
+
+/* .react-tel-input .selected-flag {
+  @apply rtl:px-8;
+} */
+
+html {
+  scroll-behavior: smooth;
+}

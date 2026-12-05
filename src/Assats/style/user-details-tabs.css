@@ -1,0 +1,14 @@
+@tailwind base;
+
+.ui.pointing.secondary.menu {
+@apply px-16 
+}
+.ui.pointing.secondary.menu .item {
+@apply px-8 mx-6 
+}
+.ui.secondary.pointing.menu .active.item {
+@apply px-8 mx-6 
+}
+.ui.secondary.pointing.menu .active.item {
+@apply hover:border-b-2 border-maincolor
+}

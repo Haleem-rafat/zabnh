@@ -1,0 +1,64 @@
+@tailwind base;
+
+
+div.ui.borderless.menu {
+@apply flex justify-center border-0 border-none shadow-none  flex-row-reverse  py-6 
+}
+
+.ui.menu .active.item {
+    @apply bg-maincolor text-white 
+}
+
+.ui.menu .active.item:hover {
+    @apply bg-maincolor text-white 
+}
+.ui.menu .active.item:hover:first-child {
+    @apply bg-maincolor text-white  rounded-r-full
+}
+.ui.menu .active.item:hover:nth-child(3){
+    @apply bg-maincolor text-white  rounded-l-full
+}
+
+.ui.menu .item {
+    @apply bg-white px-16 shadow 
+}
+
+.ui.menu .item:first-child {
+    @apply rounded-r-full
+}
+.ui.menu .item:nth-child(3) {
+    @apply rounded-l-full
+}
+
+
+.ui.menu .active:first-child {
+    @apply rounded-r-full
+}
+
+.ui.menu .active:nth-child(3) {
+    @apply rounded-l-full
+
+
+}
+
+
+.row .ui.secondary.menu {
+    @apply flex flex-row    px-4
+}
+
+.ui.pagination.menu .active.item {
+@apply bg-maincolor rounded-xl
+}
+.ui.pagination.menu .active.item {
+@apply bg-maincolor rounded-xl
+}
+.ui.pagination.menu .item {
+@apply  rounded-xl flex justify-center
+}
+.ui.pagination.menu .item:hover {
+@apply bg-maincolor rounded-xl
+}
+
+.ui.menu .active:first-child:hover{
+    @apply rounded-xl 
+}

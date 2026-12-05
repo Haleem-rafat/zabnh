@@ -1,0 +1,23 @@
+@tailwind base;
+
+
+.ui.pointing.secondary.menu{
+    @apply flex justify-evenly text-xl font-bold pl-2 
+}
+
+.ui.secondary.pointing.menu .active.item{
+    @apply rounded-none text-maincolor   border-b-maincolor !important
+}
+
+.ui.secondary.pointing.menu .active.item:hover{
+    @apply text-maincolor border-b-maincolor 
+}
+
+.ui.secondary.menu .item{
+    @apply text-black   !important
+} 
+
+.ui.secondary.menu .item:hover{
+    @apply text-maincolor border-b-maincolor 
+}
+

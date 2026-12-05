@@ -1,0 +1,61 @@
+@tailwind base;
+
+.ui.secondary.menu {
+    @apply flex flex-row-reverse  border-0 
+}
+
+.filled>.ui.secondary.menu .active.item {
+    @apply bg-maincolor text-white w-40 h-10 flex justify-evenly rounded-md 
+}
+.ui.secondary.menu .active.item {
+    @apply  text-white   !important
+}
+
+
+    .filled>.ui.secondary.menu .item {
+        @apply text-maincolor w-40 h-10 flex justify-evenly rounded-md bg-headtable/20
+    }
+
+.ui.secondary.menu .item {
+    @apply text-maincolor 
+}
+
+    .ui.secondary.menu .active.item:hover {
+        @apply bg-maincolor text-white
+    }
+
+    .ui.secondary.menu .item:hover {
+        @apply text-maincolor
+    }
+
+    .li:hover {
+        @apply text-white bg-white
+    }
+
+    .ui.segment.active.tab {
+        @apply border-0 border-none m-0 p-0
+    }
+
+
+.ui.tab{
+    @apply border-0 rounded-none border-none
+}
+
+.ui.segment{
+        -webkit-box-shadow: none;
+}
+
+.ui.pagination.menu .item.none{
+    @apply px-5 border-0 shadow-none border-none bg-backgroundGray rounded
+}
+.ui.pagination.menu .item.none:hover{
+    @apply px-5 bg-maincolor text-white 
+}
+
+.ui.pagination{
+    @apply border-0
+}
+
+.ui.floated.menu{
+    @apply border-0 border-none shadow-none p-0 m-0 bg-backgroundGray
+}
